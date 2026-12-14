@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Alpha Coach</title>
+<link rel="preconnect" href="https://anaeboedith.app.n8n.cloud">
+<style>
+:root{--navy:#191a4a;--navy2:#26286b;--violet:#5b4fe0;--lav:#efedff;--lav2:#dcd8ff;--ink:#1c1d3a;--muted:#6b6f8f;--bg:#f7f7fc;--line:#e6e5f2;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{font-family:Inter,"Segoe UI",-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.av{width:40px;height:40px;border-radius:12px;background:var(--violet);display:grid;place-items:center;flex-shrink:0}
+.av svg{width:22px;height:22px}
+.hd{flex:1;min-width:0}
+h1{font-size:15px;font-weight:700;letter-spacing:.1px}
+.st{font-size:12px;opacity:.85;display:flex;align-items:center;gap:6px;margin-top:2px}
+.dot{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.2)}
+.wa{display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:12px;font-weight:600;background:rgba(255,255,255,.12);padding:7px 10px;border-radius:999px;white-space:nowrap}
+.wa:hover{background:rgba(255,255,255,.2)}
+.wa svg{width:14px;height:14px}
+main{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.m{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word;animation:in .18s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.c{background:var(--white);border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start;box-shadow:0 1px 2px rgba(25,26,74,.04)}
+.c a{display:inline-block;margin:4px 0 2px;padding:6px 11px;border-radius:999px;background:var(--lav);color:var(--violet);font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap}
+.c a:hover{background:var(--lav2)}
+.u{background:var(--violet);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.typing{align-self:flex-start;display:none;gap:4px;padding:12px 14px;background:var(--white);border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:5px}
+.typing span{width:7px;height:7px;border-radius:50%;background:#a7a3e8;animation:b 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.note{align-self:center;font-size:12px;color:var(--muted);padding:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px;flex-shrink:0}
+.chip{border:1px solid var(--lav2);color:var(--violet);background:var(--white);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit}
+.chip:hover{background:var(--lav)}
+form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--white);flex-shrink:0}
+input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:11px 15px;font-size:14px;outline:none;font-family:inherit;color:var(--ink);background:var(--bg)}
+input:focus{border-color:var(--violet);background:#fff}
+button.s{background:var(--violet);color:#fff;border:0;border-radius:999px;width:44px;height:44px;flex-shrink:0;cursor:pointer;display:grid;place-items:center}
+button.s svg{width:18px;height:18px}
+button:disabled,input:disabled{opacity:.45;cursor:not-allowed}
+footer{font-size:11px;color:var(--muted);text-align:center;padding:0 12px 10px;background:var(--white);flex-shrink:0}
+</style></head><body>
+<header>
+<div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 12 4l8 16"/><path d="M7.5 13.5h9"/></svg></div>
+<div class="hd"><h1>Alpha Coach</h1><div class="st"><span class="dot"></span>Your study coach, here anytime</div></div>
+<a class="wa" id="wa" href="https://wa.me/2349135868680?text=Hi%20Alpha%20Coach" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.700-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+</header>
+<main id="log"><div class="typing" id="typing"><span></span><span></span><span></span></div></main>
+<div class="chips" id="chips"><button class="chip">What should I study today?</button><button class="chip">Move a session</button><button class="chip">I missed a session</button><button class="chip">Find past questions</button></div>
+<form id="f"><input id="q" autocomplete="off" placeholder="Message your coach" maxlength="1000" aria-label="Message your coach"><button class="s" id="b" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button></form>
+<footer>Alpha Coach is an automated study assistant. Ask for the Alpha team anytime.</footer>
+<script>
+var API="https://anaeboedith.app.n8n.cloud/webhook/";
+var params=new URLSearchParams(location.search);var token=params.get("token");var sid=null;var busy=false;var chipsUsed=false;
+try{if(token){history.replaceState(null,"",location.pathname);}}catch(e){}
+var log=document.getElementById("log"),q=document.getElementById("q"),typing=document.getElementById("typing"),btn=document.getElementById("b"),chips=document.getElementById("chips");
+var NL=String.fromCharCode(10)+String.fromCharCode(13)+String.fromCharCode(9);
+var URLRE=new RegExp("(https?://[^ <>"+NL+"]+)","g");
+var PAGES={"today":"Open today's sessions","progress":"Open your progress","plan":"Open your study plan","sessions":"Open all sessions","past-questions":"Open past questions","checkout":"Unlock your papers"};
+function showTyping(on){typing.style.display=on?"flex":"none";if(on){log.appendChild(typing);log.scrollTop=log.scrollHeight}}
+function add(t,who){var d=document.createElement("div");d.className="m "+who;t=String(t||"").split("*").join("");
+var parts=t.split(URLRE);for(var i=0;i<parts.length;i++){var p=parts[i];if(!p)continue;if(i%2===1){var tail="";while(/[.,;:)!?]$/.test(p)){tail=p.slice(-1)+tail;p=p.slice(0,-1);}var a=document.createElement("a");a.href=p;a.target="_top";var h=p.indexOf("#")>0?p.split("#")[1]:"";a.textContent=h?(PAGES[h]||"Open in Alpha"):"Open link";if(p.indexOf("https://alpha.dapoabiola.com/")!==0&&p.indexOf("https://alphastudyplanner.com/")!==0){a.target="_blank";a.rel="noopener";}d.appendChild(a);if(tail)d.appendChild(document.createTextNode(tail));}else{d.appendChild(document.createTextNode(p));}}
+log.insertBefore(d,typing);log.scrollTop=log.scrollHeight}
+function note(t){var d=document.createElement("div");d.className="note";d.textContent=t;log.insertBefore(d,typing)}
+function lock(on){q.disabled=on;btn.disabled=on;chips.style.display=(on||chipsUsed)?"none":"flex"}
+function post(path,body){return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+function greet(name){return "Hi"+(name?" "+name:"")+", I'm your Alpha study coach. I know your plan, your papers and your exam dates."+String.fromCharCode(10)+String.fromCharCode(10)+"Ask me what to study today, move a session, get back on track after a missed one, or find past questions."}
+function start(){if(!token){add("Please sign in to Alpha to chat with your coach.","c");lock(true);return}
+lock(true);showTyping(true);
+post("alpha-coach-widget-session",{token:token}).then(function(j){token=null;showTyping(false);
+if(j&&j.ok){sid=j.session;add(j.welcome||greet(j.first_name),"c");lock(false);try{q.focus()}catch(e){}}
+else{add((j&&j.message)||"I couldn't confirm your sign-in. Please close the chat and open it again.","c")}}).catch(function(){showTyping(false);add("I couldn't connect just now. Please close the chat and open it again.","c")})}
+function send(t){t=(t||"").trim();if(!t||busy||!sid)return;busy=true;chipsUsed=true;add(t,"u");q.value="";lock(true);showTyping(true);
+post("alpha-coach-widget-chat",{session:sid,message:t}).then(function(j){showTyping(false);add((j&&j.reply)||"Sorry, I couldn't reply just now. Please try again.","c");if(j&&j.expired){sid=null;note("Close and reopen the chat to continue.")}else{lock(false);try{q.focus()}catch(e){}}busy=false}).catch(function(){showTyping(false);add("I couldn't connect just now. Please check your connection and try again.","c");lock(false);busy=false})}
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();send(q.value)});
+Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(b){b.addEventListener("click",function(){send(b.textContent)})});
+start();
+</script></body></html>
