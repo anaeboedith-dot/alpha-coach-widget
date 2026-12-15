@@ -40,7 +40,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;padding:0 12px 10px;b
 <header>
 <div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 12 4l8 16"/><path d="M7.5 13.5h9"/></svg></div>
 <div class="hd"><h1>Alpha Coach</h1><div class="st"><span class="dot"></span>Your study coach, here anytime</div></div>
-<a class="wa" id="wa" href="https://wa.me/2349135868680?text=Hi%20Alpha%20Coach" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.700-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+<a class="wa" id="wa" href="https://wa.me/2349135868680?text=Hi%20Alpha%20Coach" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
 </header>
 <main id="log"><div class="typing" id="typing"><span></span><span></span><span></span></div></main>
 <div class="chips" id="chips"><button class="chip">What should I study today?</button><button class="chip">Move a session</button><button class="chip">I missed a session</button><button class="chip">Find past questions</button></div>
@@ -56,8 +56,13 @@ var URLRE=new RegExp("(https?://[^ <>"+NL+"]+)","g");
 var PAGES={"today":"Open today's sessions","progress":"Open your progress","plan":"Open your study plan","sessions":"Open all sessions","past-questions":"Open past questions","checkout":"Unlock your papers"};
 function showTyping(on){typing.style.display=on?"flex":"none";if(on){log.appendChild(typing);log.scrollTop=log.scrollHeight}}
 function add(t,who){var d=document.createElement("div");d.className="m "+who;t=String(t||"").split("*").join("");
-var parts=t.split(URLRE);for(var i=0;i<parts.length;i++){var p=parts[i];if(!p)continue;if(i%2===1){var tail="";while(/[.,;:)!?]$/.test(p)){tail=p.slice(-1)+tail;p=p.slice(0,-1);}var a=document.createElement("a");a.href=p;a.target="_top";var h=p.indexOf("#")>0?p.split("#")[1]:"";a.textContent=h?(PAGES[h]||"Open in Alpha"):"Open link";if(p.indexOf("https://alpha.dapoabiola.com/")!==0&&p.indexOf("https://alphastudyplanner.com/")!==0){a.target="_blank";a.rel="noopener";}d.appendChild(a);if(tail)d.appendChild(document.createTextNode(tail));}else{d.appendChild(document.createTextNode(p));}}
+var parts=t.split(URLRE);for(var i=0;i<parts.length;i++){var p=parts[i];if(!p)continue;if(i%2===1){var tail="";while(/[.,;:)!?]$/.test(p)){tail=p.slice(-1)+tail;p=p.slice(0,-1);}var a=document.createElement("a");a.href=p;a.target="_blank";a.rel="noopener";var h=p.indexOf("#")>0?p.split("#")[1]:"";a.textContent=h?(PAGES[h]||"Open in Alpha"):"Open link";a.addEventListener("click",openLink);d.appendChild(a);if(tail)d.appendChild(document.createTextNode(tail));}else{d.appendChild(document.createTextNode(p));}}
 log.insertBefore(d,typing);log.scrollTop=log.scrollHeight}
+function openLink(e){var u=this.href;var inAlpha=u.indexOf("https://alpha.dapoabiola.com/")===0||u.indexOf("https://alphastudyplanner.com/")===0;e.preventDefault();
+var w=null;try{w=window.open(u,"_blank")}catch(x){w=null}
+if(w){try{w.opener=null}catch(x){}return}
+if(inAlpha){try{window.top.location.href=u}catch(x){}}
+note("If the page did not open, copy this link into your browser: "+u)}
 function note(t){var d=document.createElement("div");d.className="note";d.textContent=t;log.insertBefore(d,typing)}
 function lock(on){q.disabled=on;btn.disabled=on;chips.style.display=(on||chipsUsed)?"none":"flex"}
 function post(path,body){return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json()})}
