@@ -29,6 +29,9 @@ main{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px;flex-shrink:0}
 .chip{border:1px solid var(--lav2);color:var(--violet);background:var(--white);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit}
 .chip:hover{background:var(--lav)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:90%;margin-top:-4px}
+.acts .chip{padding:6px 11px;font-size:13px}
+.acts.used .chip{opacity:.45;cursor:default}
 form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--white);flex-shrink:0}
 input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:11px 15px;font-size:14px;outline:none;font-family:inherit;color:var(--ink);background:var(--bg)}
 input:focus{border-color:var(--violet);background:#fff}
@@ -63,6 +66,7 @@ var w=null;try{w=window.open(u,"_blank")}catch(x){w=null}
 if(w){try{w.opener=null}catch(x){}return}
 if(inAlpha){try{window.top.location.href=u}catch(x){}}
 note("If the page did not open, copy this link into your browser: "+u)}
+function actions(list){if(!list||!list.length)return;var w=document.createElement("div");w.className="acts";list.slice(0,3).forEach(function(t){var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=t;b.addEventListener("click",function(){if(w.classList.contains("used")||busy||!sid)return;w.classList.add("used");send(t)});w.appendChild(b)});log.insertBefore(w,typing);log.scrollTop=log.scrollHeight}
 function note(t){var d=document.createElement("div");d.className="note";d.textContent=t;log.insertBefore(d,typing)}
 function lock(on){q.disabled=on;btn.disabled=on;chips.style.display=(on||chipsUsed)?"none":"flex"}
 function post(path,body){return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json()})}
@@ -72,8 +76,8 @@ lock(true);showTyping(true);
 post("alpha-coach-widget-session",{token:token}).then(function(j){token=null;showTyping(false);
 if(j&&j.ok){sid=j.session;add(j.welcome||greet(j.first_name),"c");lock(false);try{q.focus()}catch(e){}}
 else{add((j&&j.message)||"I couldn't confirm your sign-in. Please close the chat and open it again.","c")}}).catch(function(){showTyping(false);add("I couldn't connect just now. Please close the chat and open it again.","c")})}
-function send(t){t=(t||"").trim();if(!t||busy||!sid)return;busy=true;chipsUsed=true;add(t,"u");q.value="";lock(true);showTyping(true);
-post("alpha-coach-widget-chat",{session:sid,message:t}).then(function(j){showTyping(false);add((j&&j.reply)||"Sorry, I couldn't reply just now. Please try again.","c");if(j&&j.expired){sid=null;note("Close and reopen the chat to continue.")}else{lock(false);try{q.focus()}catch(e){}}busy=false}).catch(function(){showTyping(false);add("I couldn't connect just now. Please check your connection and try again.","c");lock(false);busy=false})}
+function send(t){t=(t||"").trim();if(!t||busy||!sid)return;busy=true;chipsUsed=true;Array.prototype.forEach.call(document.querySelectorAll(".acts"),function(x){x.classList.add("used")});add(t,"u");q.value="";lock(true);showTyping(true);
+post("alpha-coach-widget-chat",{session:sid,message:t}).then(function(j){showTyping(false);add((j&&j.reply)||"Sorry, I couldn't reply just now. Please try again.","c");if(j&&!j.expired)actions(j.buttons);if(j&&j.expired){sid=null;note("Close and reopen the chat to continue.")}else{lock(false);try{q.focus()}catch(e){}}busy=false}).catch(function(){showTyping(false);add("I couldn't connect just now. Please check your connection and try again.","c");lock(false);busy=false})}
 document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();send(q.value)});
 Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(b){b.addEventListener("click",function(){send(b.textContent)})});
 start();
