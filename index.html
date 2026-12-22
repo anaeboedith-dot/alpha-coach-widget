@@ -54,6 +54,8 @@ var API="https://anaeboedith.app.n8n.cloud/webhook/";
 var params=new URLSearchParams(location.search);var token=params.get("token");var sid=null;var busy=false;var chipsUsed=false;
 try{if(token){history.replaceState(null,"",location.pathname);}}catch(e){}
 var SKEY="alpha_coach_sid";function getSid(){try{return localStorage.getItem(SKEY)||null}catch(e){return null}}function setSid(v){try{if(v){localStorage.setItem(SKEY,v)}else{localStorage.removeItem(SKEY)}}catch(e){}}
+var MKEY="alpha_coach_met";function getMet(){try{return localStorage.getItem(MKEY)==="1"}catch(e){return false}}function setMet(){try{localStorage.setItem(MKEY,"1")}catch(e){}}
+var NMKEY="alpha_coach_name";function getName(){try{return localStorage.getItem(NMKEY)||""}catch(e){return ""}}function setName(v){try{if(v){localStorage.setItem(NMKEY,v)}else{localStorage.removeItem(NMKEY)}}catch(e){}}
 var log=document.getElementById("log"),q=document.getElementById("q"),typing=document.getElementById("typing"),btn=document.getElementById("b"),chips=document.getElementById("chips");
 var NL=String.fromCharCode(10)+String.fromCharCode(13)+String.fromCharCode(9);
 var URLRE=new RegExp("(https?://[^ <>"+NL+"]+)","g");
@@ -71,13 +73,14 @@ function actions(list){if(!list||!list.length)return;var w=document.createElemen
 function note(t){var d=document.createElement("div");d.className="note";d.textContent=t;log.insertBefore(d,typing)}
 function lock(on){q.disabled=on;btn.disabled=on;chips.style.display=(on||chipsUsed)?"none":"flex"}
 function post(path,body){return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json()})}
-function greet(name){return "Hi"+(name?" "+name:"")+", I'm your Alpha study coach. I know your plan, your papers and your exam dates."+String.fromCharCode(10)+String.fromCharCode(10)+"Ask me what to study today, move a session, get back on track after a missed one, or find past questions."}
+function greet(name){return "Hi"+(name?" "+name:"")+", I'm Alpha Coach, your study assistant. I know your plan, your papers and your exam dates."+String.fromCharCode(10)+String.fromCharCode(10)+"Ask me what to study today, move a session, get back on track after a missed one, or find past questions."}
+function greetBack(name){return "Nice to see you again"+(name?", "+name:"")+". How can I best help you today?"}
 function openSession(){lock(true);showTyping(true);
 post("alpha-coach-widget-session",{token:token}).then(function(j){token=null;showTyping(false);
-if(j&&j.ok){sid=j.session;setSid(sid);add(j.welcome||greet(j.first_name),"c");lock(false);try{q.focus()}catch(e){}}
+if(j&&j.ok){sid=j.session;setSid(sid);if(j.first_name)setName(j.first_name);if(!getMet()){add(j.welcome||greet(j.first_name),"c");setMet()}else{add(greetBack(j.first_name||getName()),"c")}lock(false);try{q.focus()}catch(e){}}
 else{add((j&&j.message)||"I couldn't confirm your sign-in. Please close the chat and open it again.","c")}}).catch(function(){showTyping(false);add("I couldn't connect just now. Please close the chat and open it again.","c")})}
 function start(){var stored=getSid();
-if(stored){sid=stored;lock(false);try{q.focus()}catch(e){}return}
+if(stored){sid=stored;add(greetBack(getName()),"c");lock(false);try{q.focus()}catch(e){}return}
 if(token){openSession();return}
 add("Please sign in to Alpha to chat with your coach.","c");lock(true)}
 function send(t){t=(t||"").trim();if(!t||busy||!sid)return;busy=true;chipsUsed=true;Array.prototype.forEach.call(document.querySelectorAll(".acts"),function(x){x.classList.add("used")});add(t,"u");q.value="";lock(true);showTyping(true);
